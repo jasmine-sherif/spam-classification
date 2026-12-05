@@ -13,6 +13,11 @@ Data mining course project. Classifies messages from `spam.csv` as spam or not s
 
 ## How to run
 
+Install the dependencies (Python 3) from the project folder:
+
+```
+pip install -r requirements.txt
+```
 
 Run the notebooks in `notebooks/` in order (they are saved with their outputs, so you can also just read them):
 
