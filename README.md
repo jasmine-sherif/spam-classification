@@ -13,7 +13,13 @@ Data mining course project. Classifies messages from `spam.csv` as spam or not s
 
 ## How to run
 
-To be added as the steps are built.
+```
+pip install -r requirements.txt
+```
+
+Open the notebooks in `notebooks/` in order (they are saved with their outputs, so you can also just read them):
+
+1. `01_explore.ipynb`: shape, class balance, duplicates, examples, lengths, top words, patterns, encoding
 
 ## Results
 
