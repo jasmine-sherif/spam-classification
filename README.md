@@ -13,14 +13,26 @@ Data mining course project. Classifies messages from `spam.csv` as spam or not s
 
 ## How to run
 
-```
-pip install -r requirements.txt
-```
 
-Open the notebooks in `notebooks/` in order (they are saved with their outputs, so you can also just read them):
+Run the notebooks in `notebooks/` in order (they are saved with their outputs, so you can also just read them):
 
-1. `01_explore.ipynb`: shape, class balance, duplicates, examples, lengths, top words, patterns, encoding
+1. `01_explore.ipynb`: what is in the data
+2. `02_clean.ipynb`: fixes the data and saves `spam_clean.csv`
+3. `03_model.ipynb`: split, TF-IDF, both models, tuning, final test, saves `models/`
+
+Then start the web app and open http://127.0.0.1:5000:
+
+```
+cd app
+python app.py
+```
 
 ## Results
 
-To be added after evaluation.
+On the test set (1,028 messages, 124 spam). Scores are for the spam class.
+
+| Model | Precision | Recall | F1 | Accuracy |
+|---|---|---|---|---|
+| Naive Bayes (alpha = 0.03) | 0.974 | 0.895 | 0.933 | 0.984 |
+| Linear SVM (C = 1, balanced) | 0.958 | 0.919 | 0.938 | 0.985 |
+| Always "not spam" (baseline) | 0 | 0 | 0 | 0.879 |

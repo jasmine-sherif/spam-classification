@@ -16,9 +16,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-requirements.txt
 
 spam_clean.csv
 
-.joblib
 

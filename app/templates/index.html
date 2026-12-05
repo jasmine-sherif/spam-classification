@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spam, or not?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Data mining project · SMS spam</p>
+    <h1>Spam, or not?</h1>
+    <p class="lede">Two models read the same text message: Naive Bayes and a linear SVM. Both learned from 4,109 real messages.</p>
+  </header>
+
+  <section class="try" aria-labelledby="try-title">
+    <h2 id="try-title">Try a message</h2>
+    <label for="example">Pick an example, or type your own</label>
+    <select id="example">
+      <option value="">Choose an example…</option>
+      {% for label, text in examples.items() %}
+      <option value="{{ text }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+    <label for="message" class="visually-hidden">Message</label>
+    <textarea id="message" rows="4" placeholder="Type a text message here"></textarea>
+    <button id="check" type="button">Check message</button>
+
+    <div id="result" hidden>
+      <div class="verdicts">
+        {% for name in scores %}
+        <div class="verdict">
+          <h3>{{ name }}</h3>
+          <span class="stamp" data-model="{{ name }}"></span>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="seen">What the models read <code id="cleaned"></code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="score-title">
+    <h2 id="score-title">On the test set</h2>
+    <p class="note">1,028 messages the models never saw while training. Scores are for catching spam.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Model</th>{% for metric in scores["Naive Bayes"] %}<th scope="col">{{ metric }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for name, row in scores.items() %}
+          <tr><th scope="row">{{ name }}</th>{% for value in row.values() %}<td>{{ "%.3f"|format(value) }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="wrong-title">
+    <h2 id="wrong-title">Where they went wrong</h2>
+    <div class="mistakes">
+      {% for name, items in mistakes.items() %}
+      <div>
+        <h3>{{ name }} <span>{{ items|length }} of 1,028 wrong</span></h3>
+        <ul>
+          {% for real in ["not spam", "spam"] %}
+          {% for m in (items|selectattr("real", "equalto", real)|list)[:2] %}
+          <li><span class="tag tag-{{ 'spam' if real == 'spam' else 'ham' }}">{{ 'Spam, missed' if real == 'spam' else 'Real message, marked as spam' }}</span>{{ m.text|truncate(160) }}</li>
+          {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="short-title">
+    <h2 id="short-title">In short</h2>
+    <ul class="points">
+      <li>It's close. The SVM catches a little more spam (114 of 124). Naive Bayes wrongly flags fewer real messages (3 of 904, against 5).</li>
+      <li>Naive Bayes judges each word on its own, so a normal message with a "spammy" word like <em>phone</em> or <em>Nokia</em> can tip over.</li>
+      <li>The SVM leans on clues like a price or a link, so a real message with one can get flagged.</li>
+      <li>Both miss spam that is written like a normal chat, because the words look normal.</li>
+      <li>A real message lost in the spam folder costs more than one spam in the inbox, so Naive Bayes's fewer false alarms matter.</li>
+    </ul>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
